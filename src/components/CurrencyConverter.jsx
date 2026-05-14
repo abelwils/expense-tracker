@@ -1,0 +1,117 @@
+import { useState, useEffect } from 'react'
+import './CurrencyConverter.css'
+
+const CURRENCIES = ['USD', 'EUR', 'GBP', 'INR', 'JPY', 'AUD', 'CAD', 'SGD']
+
+export default function CurrencyConverter({ total, baseCurrency }) {
+  const [targetCurrency, setTargetCurrency] = useState('INR')
+  const [rate, setRate] = useState(null)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState(null)
+  const [lastUpdated, setLastUpdated] = useState(null)
+
+  useEffect(() => {
+    if (targetCurrency === baseCurrency) {
+      setRate(1)
+      setError(null)
+      return
+    }
+
+    const controller = new AbortController()
+    setLoading(true)
+    setError(null)
+
+    fetch(
+      `https://api.frankfurter.app/latest?from=${baseCurrency}&to=${targetCurrency}`,
+      { signal: controller.signal }
+    )
+      .then(res => {
+        if (!res.ok) throw new Error('API error')
+        return res.json()
+      })
+      .then(data => {
+        setRate(data.rates[targetCurrency])
+        setLastUpdated(data.date)
+        setLoading(false)
+      })
+      .catch(err => {
+        if (err.name !== 'AbortError') {
+          setError('Could not fetch live rates. Using estimated rate.')
+          setRate(null)
+          setLoading(false)
+        }
+      })
+
+    return () => controller.abort()
+  }, [targetCurrency, baseCurrency])
+
+  const converted = rate !== null ? (total * rate).toFixed(2) : null
+
+  return (
+    <div className="card converter-card">
+      <div className="card-header">
+        <div className="card-icon">💱</div>
+        <h2>Currency Converter</h2>
+      </div>
+      <div className="card-body">
+        <div className="converter-row">
+          <div className="converter-from">
+            <div className="currency-label">From</div>
+            <div className="currency-box base">
+              <span className="currency-code">{baseCurrency}</span>
+              <span className="currency-amount">${total.toFixed(2)}</span>
+            </div>
+          </div>
+
+          <div className={`converter-arrow ${loading ? 'spin' : ''}`}>⇄</div>
+
+          <div className="converter-to">
+            <div className="currency-label">To</div>
+            <select
+              className="currency-select"
+              value={targetCurrency}
+              onChange={e => setTargetCurrency(e.target.value)}
+            >
+              {CURRENCIES.filter(c => c !== baseCurrency).map(c => (
+                <option key={c} value={c}>{c}</option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        {/* Result */}
+        <div className="converter-result">
+          {loading && (
+            <div className="result-loading">
+              <div className="spinner" />
+              <span>Fetching live rate…</span>
+            </div>
+          )}
+          {!loading && error && (
+            <div className="result-error">
+              <span className="error-icon">⚠</span>
+              <span>{error}</span>
+            </div>
+          )}
+          {!loading && !error && converted !== null && (
+            <div className="result-value">
+              <div className="result-main">
+                <span className="result-currency">{targetCurrency}</span>
+                <span className="result-number">{Number(converted).toLocaleString()}</span>
+              </div>
+              {lastUpdated && (
+                <div className="result-meta">Rate as of {lastUpdated}</div>
+              )}
+              {rate !== null && (
+                <div className="result-rate">1 {baseCurrency} = {rate.toFixed(4)} {targetCurrency}</div>
+              )}
+            </div>
+          )}
+          {!loading && total === 0 && (
+            <div className="result-zero">Add expenses to see conversion</div>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}

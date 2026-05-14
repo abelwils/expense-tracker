@@ -1,0 +1,134 @@
+.list-card { display: flex; flex-direction: column; }
+
+.list-count {
+  margin-left: auto;
+  background: var(--mm-green-pale);
+  color: var(--mm-green-dark);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 99px;
+  font-family: var(--font-display);
+}
+
+.list-body {
+  flex: 1;
+  overflow-y: auto;
+  max-height: 440px;
+}
+
+.list-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1rem;
+  gap: 8px;
+}
+
+.empty-icon { font-size: 2.5rem; }
+
+.empty-text {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--mm-dark);
+}
+
+.empty-sub {
+  font-size: 0.83rem;
+  color: var(--mm-gray);
+}
+
+.expense-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.expense-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 1.5rem;
+  border-bottom: 1px solid var(--mm-border);
+  transition: background 0.15s;
+  animation: itemIn 0.3s ease both;
+}
+
+.expense-item:last-child { border-bottom: none; }
+.expense-item:hover { background: var(--mm-gray-light); }
+
+@keyframes itemIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.expense-cat-dot {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+.expense-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.expense-name {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--mm-black);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 3px;
+}
+
+.expense-meta { display: flex; align-items: center; gap: 8px; }
+
+.expense-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 99px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.expense-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.expense-amount {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--mm-black);
+}
+
+.delete-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: transparent;
+  color: #9ca3af;
+  font-size: 0.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, color 0.15s;
+}
+
+.delete-btn:hover {
+  background: #fee2e2;
+  color: #dc2626;
+}
