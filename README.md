@@ -1,74 +1,70 @@
-# Expense Tracker — Marketing Mojito Assignment
+# Expense Tracker — Marketing Mojito
 
-A clean, responsive React application built as part of the Web Developer Intern assignment for Marketing Mojito.
+A React-based personal expense tracker built as part of the Web Developer Intern assignment. It lets users log, categorise, and manage expenses — with live currency conversion powered by a real exchange rate API.
 
-## Live Demo
-🔗 [https://expense-tracker-indol-three-83.vercel.app](https://expense-tracker-indol-three-83.vercel.app)
+**Live:** https://expense-tracker-indol-three-83.vercel.app  
+**Repo:** https://github.com/abelwils/expense-tracker
 
-## What I Built
-A personal Expense Tracker that lets users log, categorise, and manage their expenses — with a live currency conversion feature powered by a public API.
+---
 
-## Features
+## Why I built it this way
+
+The brief asked for a functional tracker. I wanted to go a step further — so I used Marketing Mojito's actual brand colours, added animated category bars, a swap button on the currency converter, and made sure every edge case (API failures, empty states, mobile layout) was handled cleanly rather than left as a blank screen.
+
+The goal was to build something that feels finished, not just functional.
+
+---
+
+## What it does
+
 - Add expenses with a name, amount, and category (Food, Travel, Marketing, Utilities, Other)
-- View all expenses in a clean card-based list with delete functionality
-- Running total that updates automatically as entries are added or removed
-- Category breakdown with animated progress bars
-- Live currency conversion using the [Open Exchange Rates API](https://open.er-api.com) — no API key required
-- Supports USD, EUR, GBP, INR, JPY, AUD, CAD, SGD
-- Graceful loading and error states throughout
-- Fully responsive at 1600px and 414px (mobile)
+- See all entries in a card layout with a delete button on each
+- Running total that updates instantly as you add or remove entries
+- Category breakdown with animated progress bars showing where the money went
+- Live currency converter — fetches real exchange rates daily, supports USD, EUR, GBP, INR, JPY, AUD, CAD, SGD
+- Swap button on the converter that flips both currencies and updates the symbol (₹, €, £, etc.) correctly on both sides
+- Loading spinner and graceful error message if the API is unavailable — the UI never breaks
 
-## Tech Stack
-- React + Vite
-- Plain CSS (no UI kits or templates)
-- Open Exchange Rates API (open.er-api.com)
-- Deployed on Vercel
+---
+
+## Tech
+
+- **React + Vite** — fast, lightweight setup
+- **Plain CSS** — no UI kits, no templates, every style written from scratch
+- **Open Exchange Rates API** (`open.er-api.com`) — free, no API key, daily live rates
+- **Vercel** — deployed and publicly accessible
+
+---
 
 ## Components
-| Component | Description |
-|---|---|
-| `ExpenseForm` | Form to add new expenses with validation |
-| `ExpenseList` | Displays all expenses with delete button |
-| `SummaryPanel` | Shows total and spending breakdown by category |
-| `CurrencyConverter` | Live currency conversion with API integration |
 
-## Getting Started
+| Component | What it does |
+|---|---|
+| `ExpenseForm` | Input form with name, amount, category — validates before adding |
+| `ExpenseList` | Card-based list of all expenses with category icons and delete |
+| `SummaryPanel` | Total counter + animated spending breakdown by category |
+| `CurrencyConverter` | Live rate fetch, currency swap, correct symbols, loading + error states |
+
+---
+
+## Running locally
 
 ```bash
-# Clone the repo
 git clone https://github.com/abelwils/expense-tracker.git
 cd expense-tracker
-
-# Install dependencies
 npm install
-
-# Run locally
 npm run dev
-
-# Build for production
-npm run build
-```
-
-## API Used
-**Open Exchange Rates** (`open.er-api.com`) — A free, no-key-required currency exchange API that returns live rates updated daily.
-
-## Folder Structure
-```
-src/
-├── components/
-│   ├── CurrencyConverter.jsx
-│   ├── CurrencyConverter.css
-│   ├── ExpenseForm.jsx
-│   ├── ExpenseForm.css
-│   ├── ExpenseList.jsx
-│   ├── ExpenseList.css
-│   ├── SummaryPanel.jsx
-│   └── SummaryPanel.css
-├── App.jsx
-├── App.css
-├── index.css
-└── main.jsx
 ```
 
 ---
-Built with ❤️ by Abel Wils
+
+## What I'd improve with more time
+
+- **LocalStorage persistence** so expenses aren't wiped on refresh
+- **Chart view** for the category breakdown (pie or bar chart)
+- **Date tracking** per expense and a filter by date range
+- **Multi-currency input** so you can log expenses in different currencies and still see one unified total
+
+---
+
+Built by Abel Wils

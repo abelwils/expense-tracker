@@ -3,6 +3,17 @@ import './CurrencyConverter.css'
 
 const CURRENCIES = ['USD', 'EUR', 'GBP', 'INR', 'JPY', 'AUD', 'CAD', 'SGD']
 
+const CURRENCY_SYMBOLS = {
+  USD: '$',
+  EUR: '€',
+  GBP: '£',
+  INR: '₹',
+  JPY: '¥',
+  AUD: 'A$',
+  CAD: 'C$',
+  SGD: 'S$',
+}
+
 export default function CurrencyConverter({ total, baseCurrency }) {
   const [displayBase, setDisplayBase] = useState(baseCurrency)
   const [targetCurrency, setTargetCurrency] = useState('INR')
@@ -54,6 +65,8 @@ export default function CurrencyConverter({ total, baseCurrency }) {
   }, [targetCurrency, displayBase])
 
   const converted = rate !== null ? (total * rate).toFixed(2) : null
+  const baseSymbol = CURRENCY_SYMBOLS[displayBase] || displayBase
+  const targetSymbol = CURRENCY_SYMBOLS[targetCurrency] || targetCurrency
 
   return (
     <div className="card converter-card">
@@ -67,7 +80,7 @@ export default function CurrencyConverter({ total, baseCurrency }) {
             <div className="currency-label">From</div>
             <div className="currency-box base">
               <span className="currency-code">{displayBase}</span>
-              <span className="currency-amount">${total.toFixed(2)}</span>
+              <span className="currency-amount">{baseSymbol}{total.toFixed(2)}</span>
             </div>
           </div>
 
@@ -109,7 +122,7 @@ export default function CurrencyConverter({ total, baseCurrency }) {
             <div className="result-value">
               <div className="result-main">
                 <span className="result-currency">{targetCurrency}</span>
-                <span className="result-number">{Number(converted).toLocaleString()}</span>
+                <span className="result-number">{targetSymbol}{Number(converted).toLocaleString()}</span>
               </div>
               {lastUpdated && (
                 <div className="result-meta">Rate as of {lastUpdated}</div>
