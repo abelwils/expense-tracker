@@ -22,7 +22,7 @@ export default function CurrencyConverter({ total, baseCurrency }) {
     setError(null)
 
     fetch(
-      `https://api.frankfurter.app/latest?from=${baseCurrency}&to=${targetCurrency}`,
+      `https://open.er-api.com/v6/latest/${baseCurrency}`,
       { signal: controller.signal }
     )
       .then(res => {
@@ -30,8 +30,9 @@ export default function CurrencyConverter({ total, baseCurrency }) {
         return res.json()
       })
       .then(data => {
+        if (data.result !== 'success') throw new Error('API error')
         setRate(data.rates[targetCurrency])
-        setLastUpdated(data.date)
+        setLastUpdated(data.time_last_update_utc ? data.time_last_update_utc.slice(0, 16) : '')
         setLoading(false)
       })
       .catch(err => {
