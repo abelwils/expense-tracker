@@ -4,14 +4,21 @@ import './CurrencyConverter.css'
 const CURRENCIES = ['USD', 'EUR', 'GBP', 'INR', 'JPY', 'AUD', 'CAD', 'SGD']
 
 export default function CurrencyConverter({ total, baseCurrency }) {
+  const [displayBase, setDisplayBase] = useState(baseCurrency)
   const [targetCurrency, setTargetCurrency] = useState('INR')
   const [rate, setRate] = useState(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
   const [lastUpdated, setLastUpdated] = useState(null)
 
+  const handleSwap = () => {
+    const prev = displayBase
+    setDisplayBase(targetCurrency)
+    setTargetCurrency(prev)
+  }
+
   useEffect(() => {
-    if (targetCurrency === baseCurrency) {
+    if (targetCurrency === displayBase) {
       setRate(1)
       setError(null)
       return
@@ -22,7 +29,7 @@ export default function CurrencyConverter({ total, baseCurrency }) {
     setError(null)
 
     fetch(
-      `https://open.er-api.com/v6/latest/${baseCurrency}`,
+      `https://open.er-api.com/v6/latest/${displayBase}`,
       { signal: controller.signal }
     )
       .then(res => {
@@ -44,7 +51,7 @@ export default function CurrencyConverter({ total, baseCurrency }) {
       })
 
     return () => controller.abort()
-  }, [targetCurrency, baseCurrency])
+  }, [targetCurrency, displayBase])
 
   const converted = rate !== null ? (total * rate).toFixed(2) : null
 
@@ -59,12 +66,17 @@ export default function CurrencyConverter({ total, baseCurrency }) {
           <div className="converter-from">
             <div className="currency-label">From</div>
             <div className="currency-box base">
-              <span className="currency-code">{baseCurrency}</span>
+              <span className="currency-code">{displayBase}</span>
               <span className="currency-amount">${total.toFixed(2)}</span>
             </div>
           </div>
 
-          <div className={`converter-arrow ${loading ? 'spin' : ''}`}>⇄</div>
+          <div
+            className={`converter-arrow ${loading ? 'spin' : ''}`}
+            onClick={handleSwap}
+            style={{ cursor: 'pointer' }}
+            title="Swap currencies"
+          >⇄</div>
 
           <div className="converter-to">
             <div className="currency-label">To</div>
@@ -73,14 +85,13 @@ export default function CurrencyConverter({ total, baseCurrency }) {
               value={targetCurrency}
               onChange={e => setTargetCurrency(e.target.value)}
             >
-              {CURRENCIES.filter(c => c !== baseCurrency).map(c => (
+              {CURRENCIES.filter(c => c !== displayBase).map(c => (
                 <option key={c} value={c}>{c}</option>
               ))}
             </select>
           </div>
         </div>
 
-        {/* Result */}
         <div className="converter-result">
           {loading && (
             <div className="result-loading">
@@ -104,7 +115,7 @@ export default function CurrencyConverter({ total, baseCurrency }) {
                 <div className="result-meta">Rate as of {lastUpdated}</div>
               )}
               {rate !== null && (
-                <div className="result-rate">1 {baseCurrency} = {rate.toFixed(4)} {targetCurrency}</div>
+                <div className="result-rate">1 {displayBase} = {rate.toFixed(4)} {targetCurrency}</div>
               )}
             </div>
           )}
